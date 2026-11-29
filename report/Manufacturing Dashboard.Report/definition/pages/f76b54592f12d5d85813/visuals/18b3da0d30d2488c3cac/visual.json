@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "18b3da0d30d2488c3cac",
+  "position": {
+    "x": 0,
+    "y": 19.929228591648972,
+    "z": 3000,
+    "height": 34.423213021939134,
+    "width": 375.03184713375794,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Analyze trends in quality reports and resolution efficiency over time.",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#80859e"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "c819cacfc0ccb8dab906"
+}

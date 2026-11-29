@@ -1,0 +1,47 @@
+{
+  "name": "Custom",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "visualTooltip": [
+          {
+            "themedTitleFontColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            },
+            "themedValueFontColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            },
+            "themedBackground": {
+              "solid": {
+                "color": "#1B1F41"
+              }
+            },
+            "actionFontColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            }
+          }
+        ],
+        "visualHeaderTooltip": [
+          {
+            "themedTitleFontColor": {
+              "solid": {
+                "color": "#E6E6E6"
+              }
+            },
+            "themedBackground": {
+              "solid": {
+                "color": "#1B1F41"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

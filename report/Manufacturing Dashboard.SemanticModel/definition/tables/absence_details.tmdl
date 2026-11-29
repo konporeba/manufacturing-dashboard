@@ -1,0 +1,60 @@
+table absence_details
+	lineageTag: ebb37ccf-ef05-414b-9789-09adf681882f
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 933e5996-ad77-4006-afa0-418752abe06b
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DEPARTMENT
+		dataType: string
+		lineageTag: 216f8e10-849b-4630-bedd-84792b5ffc97
+		summarizeBy: none
+		sourceColumn: DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIFT
+		dataType: string
+		lineageTag: af240eed-0b04-419f-b61c-ca17478637af
+		summarizeBy: none
+		sourceColumn: SHIFT
+
+		annotation SummarizationSetBy = Automatic
+
+	column POSITION
+		dataType: string
+		lineageTag: 06446f8a-e6cc-4417-8679-697f5555a735
+		summarizeBy: none
+		sourceColumn: POSITION
+
+		annotation SummarizationSetBy = Automatic
+
+	column ABSENCE_TYPE
+		dataType: string
+		lineageTag: c3ca95a1-d4cf-41f8-ad99-2b3dfb30d77e
+		summarizeBy: none
+		sourceColumn: ABSENCE_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition absence_details = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\absence_details.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DEPARTMENT", type text}, {"SHIFT", type text}, {"POSITION", type text}, {"ABSENCE_TYPE", type text}, {"DATE", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

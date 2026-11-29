@@ -1,0 +1,64 @@
+relationship 97711cd0-cd44-1d57-ce3b-6566d342cbc1
+	fromColumn: absence_daily_trend.DATE
+	toColumn: calendar.Date
+
+relationship 80bdd7c1-3e18-9b9d-31a0-c5c7af88772a
+	fromColumn: absence_details.DATE
+	toColumn: calendar.Date
+
+relationship f0458ad4-921f-b6b0-8e0c-f334d596dfcc
+	fromColumn: holds.HOLD_DATE
+	toColumn: calendar.Date
+
+relationship 76c24e12-93b1-52ad-f9bf-db1d8c2bd28e
+	fromColumn: production.SHIFT_DATE
+	toColumn: calendar.Date
+
+relationship 23ba9409-c160-13b5-e9e6-2b266c1e55ef
+	fromColumn: issues.CREATED_DATE
+	toColumn: calendar.Date
+
+relationship 20f25559-8ba2-c319-e1e5-e89024cf4aa0
+	fromColumn: nonconformances.DATE
+	toColumn: calendar.Date
+
+relationship cc6d3f79-8e72-0696-f6f2-b100c8a9ed57
+	fromColumn: sustainability.DATE
+	toColumn: calendar.Date
+
+relationship a6436d4a-04a0-3bb2-6ee2-78cc67c40283
+	fromColumn: extruder.DATE
+	toColumn: calendar.Date
+
+relationship 7cd8204c-140a-64ae-9fe7-6a3f770f3e69
+	fromColumn: grinder.DATE
+	toColumn: calendar.Date
+
+relationship ddb044a4-905f-9c8b-2cf8-d155d62fb447
+	fromColumn: packaging.DATE
+	toColumn: calendar.Date
+
+relationship 114a1ef3-b27f-6e28-43bf-4139005e4649
+	fromColumn: waste.DATE
+	toColumn: calendar.Date
+
+relationship 1505f44c-e4e5-7c54-fc72-cdf93e182f70
+	fromColumn: nonconformances.AREA
+	toColumn: area.AREA
+
+relationship 7df95034-2c5d-ef89-1a4c-030437d2a624
+	fromColumn: waste.AREA
+	toColumn: area.AREA
+
+relationship 8a238dab-90f1-6e23-e848-b145d397a89d
+	fromColumn: packaging.AREA
+	toColumn: area.AREA
+
+relationship 50f5b182-b73d-36e4-9252-38e978cd3055
+	fromColumn: extruder.AREA
+	toColumn: area.AREA
+
+relationship 7c4c4c0b-5a9a-abde-2541-6006dd94ae45
+	fromColumn: grinder.AREA
+	toColumn: area.AREA
+

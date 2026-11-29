@@ -1,0 +1,101 @@
+table extruder
+	lineageTag: 71e39cb6-1efd-462c-8326-e8d5198cabcc
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6681209f-4cd3-41f1-ad34-07ed96493e0f
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LINE
+		dataType: string
+		lineageTag: 786a3e66-6d4e-428f-a722-87c46ede9320
+		summarizeBy: none
+		sourceColumn: LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXTRUDER_EFFICIENCY_TPH
+		dataType: double
+		lineageTag: 94bbdedf-8555-4224-b75c-69367daa9da9
+		summarizeBy: sum
+		sourceColumn: EXTRUDER_EFFICIENCY_TPH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_REALIZED_T
+		dataType: double
+		lineageTag: c7e754db-07fc-4ec0-a228-fb7ec13133e8
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_REALIZED_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_PLAN_T
+		dataType: double
+		lineageTag: 7f187e61-f564-465b-bb14-b7faefc7cc0a
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_PLAN_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BREAKDOWN_%
+		dataType: double
+		lineageTag: 1bb8d709-7b07-4582-8b91-0b061af5df7a
+		summarizeBy: sum
+		sourceColumn: BREAKDOWN_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MACHINE_UTILIZATION_%
+		dataType: double
+		lineageTag: c642552d-80e2-4c50-96b8-38f105a94638
+		summarizeBy: sum
+		sourceColumn: MACHINE_UTILIZATION_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PLANNED_DOWNTIME_%
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ac298de9-4c86-4614-a324-18482bdfc6c7
+		summarizeBy: sum
+		sourceColumn: PLANNED_DOWNTIME_%
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA = "Process"
+		lineageTag: ea6c2e25-110a-4aa6-bdf9-309ff398c920
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition extruder = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\extruder.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"LINE", type text}, {"EXTRUDER_EFFICIENCY_TPH", type number}, {"PRODUCTION_REALIZED_T", type number}, {"PRODUCTION_PLAN_T", type number}, {"BREAKDOWN_%", type number}, {"MACHINE_UTILIZATION_%", type number}, {"PLANNED_DOWNTIME_%", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

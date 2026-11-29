@@ -1,0 +1,41 @@
+table work_orders
+	lineageTag: 7d1f69dc-513d-4bf8-8a5a-bcdb21032031
+
+	column AREA
+		dataType: string
+		lineageTag: 48b26581-e73b-4c8b-9f90-b4d93bd7f5ea
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMENT
+		dataType: string
+		lineageTag: 45065a86-4a61-4e55-a490-dca0aa303c6a
+		summarizeBy: none
+		sourceColumn: COMMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESPONSIBLE
+		dataType: string
+		lineageTag: 31758c62-8e1c-4d09-a7fc-0fe27d638c59
+		summarizeBy: none
+		sourceColumn: RESPONSIBLE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition work_orders = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\work_orders.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"AREA", type text}, {"COMMENT", type text}, {"RESPONSIBLE", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table holds
+	lineageTag: 37bd7ed4-4268-4ac4-bce5-4bb42dcf3ec1
+
+	column HOLD_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: de06a662-8515-447b-9a32-cb4a16037bd8
+		summarizeBy: none
+		sourceColumn: HOLD_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BATCH
+		dataType: string
+		lineageTag: f20f9ed9-c9dc-4463-b5b3-9cdcc9ca01bc
+		summarizeBy: none
+		sourceColumn: BATCH
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f4f90fb-b5e5-4445-9540-d78bd36049a6
+		summarizeBy: sum
+		sourceColumn: ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column NAME
+		dataType: string
+		lineageTag: 5f1e4ec5-4446-496e-86fa-d9b6731267a5
+		summarizeBy: none
+		sourceColumn: NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOGIN
+		dataType: string
+		lineageTag: 46443de3-5294-4f65-ad9f-34143dab083f
+		summarizeBy: none
+		sourceColumn: LOGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLD_TYPE
+		dataType: string
+		lineageTag: 5f8d65e3-ddda-48ed-8f7e-f55ae03d8e1a
+		summarizeBy: none
+		sourceColumn: HOLD_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAL_NUMBER
+		dataType: int64
+		formatString: 0
+		lineageTag: 90975f9f-b624-4251-9309-1e78bd0cfcc0
+		summarizeBy: sum
+		sourceColumn: PAL_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTITY
+		dataType: int64
+		formatString: 0
+		lineageTag: 563c65e2-e192-4c32-87e8-470f5d3210da
+		summarizeBy: sum
+		sourceColumn: QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEIGHT
+		dataType: int64
+		formatString: 0
+		lineageTag: fa9af8c3-92d7-4c6e-81d4-b46bdbe04a48
+		summarizeBy: sum
+		sourceColumn: WEIGHT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TOTAL_WEIGHT
+		dataType: int64
+		formatString: 0
+		lineageTag: c592a84e-dd39-428c-89e6-2fd8aedf6736
+		summarizeBy: sum
+		sourceColumn: TOTAL_WEIGHT
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHR
+		dataType: string
+		lineageTag: 789b05cf-5495-4fd3-a32a-6e1f562c9b27
+		summarizeBy: none
+		sourceColumn: WHR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition holds = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\holds.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"HOLD_DATE", type date}, {"BATCH", type text}, {"ITEM", Int64.Type}, {"NAME", type text}, {"LOGIN", type text}, {"HOLD_TYPE", type text}, {"PAL_NUMBER", Int64.Type}, {"QUANTITY", Int64.Type}, {"WEIGHT", Int64.Type}, {"TOTAL_WEIGHT", Int64.Type}, {"WHR", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

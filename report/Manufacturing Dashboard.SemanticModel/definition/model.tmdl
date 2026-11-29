@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","area_status","absence_details","absence_daily_trend","absence_dept_summary","holds","production","issues","nonconformances","work_orders","sustainability","grinder","extruder","packaging","waste","area","quote"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table area_status
+ref table absence_details
+ref table absence_daily_trend
+ref table absence_dept_summary
+ref table holds
+ref table production
+ref table issues
+ref table nonconformances
+ref table work_orders
+ref table _measures
+ref table calendar
+ref table sustainability
+ref table grinder
+ref table extruder
+ref table packaging
+ref table waste
+ref table area
+ref table quote
+
+ref cultureInfo en-US
+

@@ -1,0 +1,46 @@
+table production
+	lineageTag: 7f0738dd-1879-424f-ac6b-bb2188af6606
+
+	column SHIFT_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4c4543a-e202-467b-89d3-4465885f5094
+		summarizeBy: none
+		sourceColumn: SHIFT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PRODUCED
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f0c1424-8323-4052-ac57-cb450b30036b
+		summarizeBy: sum
+		sourceColumn: PRODUCED
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAN
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d900c3-18d1-4625-a5a2-6cbc1d825b05
+		summarizeBy: sum
+		sourceColumn: PLAN
+
+		annotation SummarizationSetBy = Automatic
+
+	partition production = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\production.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"SHIFT_DATE", type date}, {"PRODUCED", Int64.Type}, {"PLAN", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

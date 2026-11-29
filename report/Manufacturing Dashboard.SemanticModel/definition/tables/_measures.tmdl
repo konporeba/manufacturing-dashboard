@@ -1,0 +1,1150 @@
+table _measures
+	lineageTag: 5ed6029c-abbb-400c-a887-b25ad357fda2
+
+	measure safety_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Safety"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Safety"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e62d8e3a-ce5f-4cbf-912a-c3b68e794c24
+
+	measure safety_count = ```
+			
+			DATEDIFF ( "2024-10-17", TODAY (), DAY )
+			
+			```
+		formatString: 0
+		lineageTag: 18c65ce4-a21e-44c2-88a4-84c65c632ed1
+
+	measure safety_sick_leave_% = ```
+			
+			AVERAGE ( absence_daily_trend[SICK_LEAVE_%] )
+			
+			```
+		formatString: 0.0
+		lineageTag: ee510ad2-332a-4cbb-b61a-e04bc90c37e5
+
+	measure safety_sick_leave_target = 3.0
+		formatString: 0
+		lineageTag: 3b30cf1b-ab11-4074-9131-7da8fd17fdfc
+
+	measure holiday_leave_% = ```
+			
+			DIVIDE( AVERAGE ( absence_daily_trend[HOLIDAY_%] ), 100)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e4d4f221-13f9-4ff0-9489-1997ff285c61
+
+	measure holiday_leave_target = 12.0
+		lineageTag: 9f200dda-d42c-4896-b23d-317c541e8513
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure quality_right_first_time_% =
+			
+			VAR total_production = SUM(production[PRODUCED])
+			VAR hold = SUM(holds[TOTAL_WEIGHT])
+			
+			RETURN
+			1 - DIVIDE(hold, total_production, 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6c26c029-6be8-48fc-a2ae-7fe675a7044e
+
+	measure quality_issues_count = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			    issues[ISSUE_TYPE_NAME] = "Quality"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: f35fc8c9-e5f8-4f13-8e34-0d81cb176331
+
+	measure quality_resolved_issues_% =
+			
+			VAR resolved_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[FINAL_STATUS] = "Resolved", issues[ISSUE_TYPE_NAME] = "Quality")
+			VAR total_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[ISSUE_TYPE_NAME] = "Quality")
+			
+			RETURN
+			COALESCE(DIVIDE(resolved_issues, total_issues, 0), 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 0370d0c6-0400-4a7a-8466-df5030363ebe
+
+	measure open_issues_% =
+			
+			VAR open_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[FINAL_STATUS] = "open")
+			VAR total_issues = DISTINCTCOUNT(issues[ISSUE_ID])
+			
+			RETURN
+			DIVIDE(open_issues, total_issues, 0)
+		lineageTag: 8dbcde68-040b-4c4d-9b66-879aea1f0417
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure nc_count = ```
+			
+			COUNTROWS(nonconformances)
+			
+			```
+		formatString: 0
+		lineageTag: 68133156-3c77-4ddc-9790-c38368431537
+
+	measure open_nc_% =
+			
+			VAR open_nc = CALCULATE(COUNTROWS(nonconformances), nonconformances[FINAL_STATUS] = "Open")
+			VAR total_nc = COUNTROWS(nonconformances)
+			
+			RETURN
+			DIVIDE(open_nc, total_nc, 0)
+		lineageTag: 97ba921f-c8e1-47ab-b250-f802fa307fdf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure quality_resolved_nc_% = ```
+			
+			VAR resolved_nc =
+			    CALCULATE (
+			        COUNTROWS ( nonconformances ),
+			        nonconformances[FINAL_STATUS] = "Closed"
+			    )
+			VAR total_nc =
+			    COUNTROWS ( nonconformances )
+			RETURN
+			    IF (
+			        ISBLANK ( DIVIDE ( resolved_nc, total_nc, 0 ) ),
+			        0,
+			        DIVIDE ( resolved_nc, total_nc, 0 )
+			    )
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 1c9cce98-a3dc-4975-9faf-b3f90f7649ee
+
+	measure upper_bound = 100
+		formatString: 0
+		lineageTag: 4334a781-b65e-4b5e-9fd8-09011b7e689c
+
+	measure energy_consumption_kWh/t = ```
+			
+			ROUND ( DIVIDE ( SUM ( sustainability[ELECTRICITY_kWh] ),[production_t], 0 ), 0 )
+			
+			```
+		formatString: 0
+		lineageTag: df1e2c9b-febb-43b6-aeac-c3505822afab
+
+	measure water_consumption_m3/t = ```
+			
+			VAR production =
+			    SUM ( production[PRODUCED] ) / 1000
+			RETURN
+			    ROUND ( DIVIDE ( SUM ( sustainability[WATER_m3] ), production, 0 ), 1 )
+			
+			```
+		formatString: 0.0
+		lineageTag: 31ca0b0d-c3fc-4599-913b-b0a929d1db9e
+
+	measure gas_consumption_Nm3/t = ```
+			
+			VAR production =
+			    SUM ( production[PRODUCED] ) / 1000
+			RETURN
+			    ROUND ( DIVIDE ( SUM ( sustainability[NATURAL_GAS_Nm3] ), production, 0 ), 0 )
+			
+			```
+		formatString: 0.0
+		lineageTag: 6780e783-0063-4753-80b9-3015a825542c
+
+	measure energy_baseline = 405
+		formatString: 0
+		lineageTag: dddacdbf-0342-42cd-a815-899f7e2b456e
+
+	measure water_baseline = 1.5
+		lineageTag: a3e27ddc-afe8-4dcc-8f35-05d8da03816f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure gas_baseline = 30
+		formatString: 0
+		lineageTag: 19f5675a-7b8e-45da-bb53-6ddc2a7bb229
+
+	measure resource_eff_index_% =
+			
+			VAR energy_eff = DIVIDE([energy_baseline], [energy_consumption_kWh/t], 0)
+			VAR water_eff = DIVIDE([water_baseline], [water_consumption_m3/t], 0)
+			VAR gas_eff = DIVIDE([gas_baseline], [gas_consumption_Nm3/t], 0)
+			
+			RETURN
+			ROUND(0.5 * energy_eff + 0.4 * gas_eff + 0.2 * water_eff, 2)
+		formatString: 0%;-0%;0%
+		lineageTag: f3481aa7-971d-4f2d-9443-5b8f67b438b8
+
+	measure plan_realization_% =
+			
+			VAR production_plan = DIVIDE(SUM(production[PLAN]), 1000, 0)
+			VAR production = DIVIDE(SUM(production[PRODUCED]), 1000, 0)
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: 95348bef-6fa8-47a2-9d91-4039e304bafd
+
+	measure production_plan_t = ```
+			
+			DIVIDE ( SUM ( production[PLAN] ), 1000, 0 )
+			
+			```
+		formatString: 0
+		lineageTag: a44036bb-2cdd-4658-9687-f94b927760a2
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure production_t = ```
+			
+			DIVIDE ( SUM ( production[PRODUCED] ), 1000, 0 )
+			
+			```
+		formatString: 0
+		lineageTag: 758e2723-d916-4d8b-9280-836901334a3f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure plan_realization_grinder_% =
+			
+			VAR production_plan = SUM(grinder[PRODUCTION_PLAN_T])
+			VAR production = SUM(grinder[PRODUCTION_REALIZED_T])
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: 674d43d3-4d7e-42cc-9cec-f7a72fbff615
+
+	measure grinder_efficiency_t/h =
+			
+			ROUND(AVERAGE(grinder[GRINDER_EFFICIENCY_TPH]), 1)
+		formatString: 0.0
+		lineageTag: d7212a0c-96d8-46fa-8fcb-ada9951c6939
+
+	measure grinder_prod_t =
+			
+			SUM(grinder[PRODUCTION_REALIZED_T])
+		formatString: 0.0
+		lineageTag: d5e1bcf5-4a1f-4faf-93c2-9cf1fda5361c
+
+	measure grinder_efficiency_label =
+			
+			ROUND([grinder_efficiency_t/h], 1) & " t/h"
+		lineageTag: 30272f00-b3b4-4442-84e8-d0e2b21ef930
+
+	measure grinder_utilization_% =
+			
+			ROUND(AVERAGE(grinder[MACHINE_UTILIZATION_%]), 2)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4d850797-37c2-4ae7-965f-eec516226abc
+
+	measure grinder_brkd_% =
+			
+			AVERAGE(grinder[BREAKDOWN_%])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9783fe70-8134-4d4c-a977-0a02fed824e6
+
+	measure plan_realization_extruder_% =
+			
+			VAR production_plan = SUM(extruder[PRODUCTION_PLAN_T])
+			VAR production = SUM(extruder[PRODUCTION_REALIZED_T])
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		lineageTag: 5aa5a260-ef44-492b-941f-1aa2036c5f73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure plan_realization_extruder_L1_% =
+			
+			VAR production_plan = CALCULATE(SUM(extruder[PRODUCTION_PLAN_T]), extruder[LINE] = "EXT1")
+			VAR production = CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT1")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: 5b1b7bbe-b5b5-4de3-bbb6-2b91ec60767e
+
+	measure plan_realization_extruder_L2_% =
+			
+			VAR production_plan = CALCULATE(SUM(extruder[PRODUCTION_PLAN_T]), extruder[LINE] = "EXT2")
+			VAR production = CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT2")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: ee0f8727-4544-4d5c-8696-221379381331
+
+	measure plan_realization_extruder_L3_% =
+			
+			VAR production_plan = CALCULATE(SUM(extruder[PRODUCTION_PLAN_T]), extruder[LINE] = "EXT3")
+			VAR production = CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT3")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: fc98c6f0-1924-4e66-93a4-5269ad342a48
+
+	measure extruder_prod_L1_t =
+			
+			CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT1")
+		formatString: 0.0
+		lineageTag: e6dd8c61-0f49-4bd7-8505-7ec548894c19
+
+	measure extruder_prod_L2_t =
+			
+			CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT2")
+		formatString: 0.0
+		lineageTag: 7d970d8f-7b7f-4e12-9622-ecd826da6760
+
+	measure extruder_prod_L3_t =
+			
+			CALCULATE(SUM(extruder[PRODUCTION_REALIZED_T]), extruder[LINE] = "EXT3")
+		formatString: 0.0
+		lineageTag: 12c3961b-b004-4606-a18e-87ef78ba5fb4
+
+	measure extruder_efficiency_t/h =
+			
+			AVERAGE(extruder[EXTRUDER_EFFICIENCY_TPH])
+		formatString: 0.0
+		lineageTag: 6498e663-269f-4b99-bb7e-89477c2b2033
+
+	measure extruder_efficiency_label =
+			
+			ROUND([extruder_efficiency_t/h], 1) & " t/h"
+		lineageTag: a800adf8-a947-4242-a34d-8d10389061bb
+
+	measure packaging_efficiency_t/h =
+			
+			AVERAGE(packaging[PACKAGING_EFFICIENCY_TPH])
+		lineageTag: 01f8d4a1-3cce-4871-8165-84034b074db6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure packaging_efficiency_label =
+			
+			ROUND([packaging_efficiency_t/h], 1) & " t/h"
+		lineageTag: 468d04f5-b63b-48aa-bb41-aed64b7dd07b
+
+	measure plan_realization_target_% = 1
+		formatString: 0%;-0%;0%
+		lineageTag: 8df6757e-de28-4cba-b627-636f88d97aae
+
+	measure plan_realization_packaging_A_% =
+			
+			VAR production_plan = CALCULATE(SUM(packaging[PRODUCTION_PLAN_T]), packaging[LINE] = "PKG-A")
+			VAR production = CALCULATE(SUM(packaging[PRODUCTION_REALIZED_T]), packaging[LINE] = "PKG-A")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: f9671002-c425-4276-8f67-5b8ea3207557
+
+	measure plan_realization_packaging_B_% =
+			
+			VAR production_plan = CALCULATE(SUM(packaging[PRODUCTION_PLAN_T]), packaging[LINE] = "PKG-B")
+			VAR production = CALCULATE(SUM(packaging[PRODUCTION_REALIZED_T]), packaging[LINE] = "PKG-B")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: 0b2007a7-6f9a-4544-807e-4e0d2968c2a7
+
+	measure plan_realization_packaging_C_% =
+			
+			VAR production_plan = CALCULATE(SUM(packaging[PRODUCTION_PLAN_T]), packaging[LINE] = "PKG-C")
+			VAR production = CALCULATE(SUM(packaging[PRODUCTION_REALIZED_T]), packaging[LINE] = "PKG-C")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: c053d3e4-a984-49d9-b23f-b3e3e39e623e
+
+	measure plan_realization_packaging_D_% =
+			
+			VAR production_plan = CALCULATE(SUM(packaging[PRODUCTION_PLAN_T]), packaging[LINE] = "PKG-D")
+			VAR production = CALCULATE(SUM(packaging[PRODUCTION_REALIZED_T]), packaging[LINE] = "PKG-D")
+			
+			RETURN
+			ROUND(DIVIDE(production, production_plan, 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: f93d0926-87ea-4cc0-9370-f40133d9943a
+
+	measure waste_total_t =
+			
+			IF(ISBLANK(SUM(waste[WASTE_TONNES])), 0, SUM(waste[WASTE_TONNES]))
+		formatString: 0.0
+		lineageTag: 94c3f14e-e68b-4972-bd96-d775b7dd2f96
+
+	measure waste_index_% =
+			
+			ROUND(DIVIDE([waste_total_t], [grinder_prod_t] + [extruder_prod_t] + [packaging_prod_t], 0), 3)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 46ce780c-21fe-44d3-81f3-48d6f2326fba
+
+	measure waste_target_% = 0.01
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 2f180b66-aef5-42c2-a4ac-f9ce023b99bd
+
+	measure safety_resolved_issues_% = ```
+			
+			VAR resolved_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[FINAL_STATUS] = "Resolved", issues[ISSUE_TYPE_NAME] = "Safety")
+			VAR total_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[ISSUE_TYPE_NAME] = "Safety")
+			
+			RETURN
+			   COALESCE( DIVIDE ( resolved_issues, total_issues, 0 ), 0)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 346444d6-1d7d-4dbc-bc0d-22f48269a36d
+
+	measure resolved_environment_issues_% =
+			
+			VAR resolved_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[FINAL_STATUS] = "Resolved", issues[ISSUE_TYPE_NAME] = "Environment")
+			VAR total_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[ISSUE_TYPE_NAME] = "Environment")
+			
+			RETURN
+			DIVIDE(resolved_issues, total_issues, 0)
+		lineageTag: 256df1f7-fffb-46b8-b465-ca676929c14f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure resolved_issues_% =
+			
+			VAR resolved_issues = CALCULATE(DISTINCTCOUNT(issues[ISSUE_ID]), issues[FINAL_STATUS] = "Resolved")
+			VAR total_issues = DISTINCTCOUNT(issues[ISSUE_ID])
+			
+			RETURN
+			DIVIDE(resolved_issues, total_issues, 0)
+		lineageTag: 886c17d5-b05f-4ac8-8556-38a4bce9a631
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure resolution_target_% = 0.9
+		formatString: 0%;-0%;0%
+		lineageTag: b879079e-a61c-4438-ac23-cb3e773eddd2
+
+	measure safety_resolved_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Safety",
+			            issues[FINAL_STATUS] = "Resolved"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Safety",
+			        issues[FINAL_STATUS] = "Resolved"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 0559c639-6cd3-45f9-89b1-e19785e33d8b
+
+	measure quality_resolved_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Quality",
+			            issues[FINAL_STATUS] = "Resolved"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Quality",
+			        issues[FINAL_STATUS] = "Resolved"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8a7f38f1-8db0-4ac2-80ac-2e0ba4c1bb7d
+
+	measure safety_open_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Safety",
+			            issues[FINAL_STATUS] = "Open"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Safety",
+			        issues[FINAL_STATUS] = "Open"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a633f404-c988-4b44-ae19-ecf4c5c35a8a
+
+	measure safety_risk_level_inbound =
+			
+			SWITCH(
+			    TRUE(),
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Inbound") = 1, "✅ Low Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Inbound") = 2, "⚠️ Medium Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Inbound") = 3, "⛔ High Risk"
+			)
+		lineageTag: 1dc9770b-c616-430b-945e-c551a08a461b
+
+	measure safety_risk_level_grinding =
+			
+			SWITCH(
+			    TRUE(),
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Grinding") = 1, "✅ Low Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Grinding") = 2, "⚠️ Medium Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Grinding") = 3, "⛔ High Risk"
+			)
+		lineageTag: 90eaf184-4a4d-48e6-9554-e394c7d19979
+
+	measure safety_risk_level_process =
+			
+			SWITCH(
+			    TRUE(),
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Process") = 1, "✅ Low Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Process") = 2, "⚠️ Medium Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Process") = 3, "⛔ High Risk"
+			)
+		lineageTag: 91487953-f314-4907-9116-7804d9724af1
+
+	measure safety_risk_level_packing =
+			
+			SWITCH(
+			    TRUE(),
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Packing") = 1, "✅ Low Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Packing") = 2, "⚠️ Medium Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Packing") = 3, "⛔ High Risk"
+			)
+		lineageTag: 6225c2bb-dfa3-4ff4-8fd3-e05bdccecbab
+
+	measure safety_risk_level_warehouse =
+			
+			SWITCH(
+			    TRUE(),
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Warehouse") = 1, "✅ Low Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Warehouse") = 2, "⚠️ Medium Risk",
+			    LOOKUPVALUE(area_status[STATUS], area_status[AREA], "Warehouse") = 3, "⛔ High Risk"
+			)
+		lineageTag: fec36b33-98a1-4838-8953-81b6a9185561
+
+	measure inbound_icon = "https://i.postimg.cc/90FL2YhS/hand-paper-check.gif"
+		lineageTag: ef2f2dce-ad9b-4932-9565-6d74cc69fc31
+
+	measure quality_open_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Quality",
+			            issues[FINAL_STATUS] = "Open"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Quality",
+			        issues[FINAL_STATUS] = "Open"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1359d0c0-343b-4b54-8308-cacc5b97bb5a
+
+	measure quality_nc_total_t = ```
+			
+			IF (
+			    ISBLANK ( DIVIDE ( SUM ( nonconformances[QUANTITY_KG] ), 1000, 0 ) ),
+			    0,
+			    ROUND ( DIVIDE ( SUM ( nonconformances[QUANTITY_KG] ), 1000, 0 ), 1 )
+			) & " t"
+			
+			```
+		lineageTag: 535f8ff5-7288-4740-a168-80a19daf9e04
+
+	measure quality_nc_closed_t = ```
+			
+			IF (
+			    ISBLANK (
+			        DIVIDE (
+			            CALCULATE (
+			                SUM ( nonconformances[QUANTITY_KG] ),
+			                nonconformances[FINAL_STATUS] = "Closed"
+			            ),
+			            1000,
+			            0
+			        )
+			    ),
+			    0,
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( nonconformances[QUANTITY_KG] ),
+			            nonconformances[FINAL_STATUS] = "Closed"
+			        ),
+			        1000,
+			        0
+			    )
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: d6149746-156d-4cc3-b236-32063dab2466
+
+	measure quality_nc_open_t = ```
+			
+			IF (
+			    ISBLANK (
+			        DIVIDE (
+			            CALCULATE (
+			                SUM ( nonconformances[QUANTITY_KG] ),
+			                nonconformances[FINAL_STATUS] = "Open"
+			            ),
+			            1000,
+			            0
+			        )
+			    ),
+			    0,
+			    DIVIDE (
+			        CALCULATE (
+			            SUM ( nonconformances[QUANTITY_KG] ),
+			            nonconformances[FINAL_STATUS] = "Open"
+			        ),
+			        1000,
+			        0
+			    )
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: fc950609-e2e8-4ddd-80bb-e90b978b41d0
+
+	measure quality_nc_total_num_t = ```
+			
+			IF (
+			    ISBLANK ( DIVIDE ( SUM ( nonconformances[QUANTITY_KG] ), 1000, 0 ) ),
+			    0,
+			    ROUND ( DIVIDE ( SUM ( nonconformances[QUANTITY_KG] ), 1000, 0 ), 1 )
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: ad5f23b4-e3dd-408a-82e2-4495f41ef6f4
+
+	measure quality_final_decision_perc_of_total =
+			
+			DIVIDE(
+			    SUM(nonconformances[QUANTITY_KG]),
+			    CALCULATE(
+			        SUM(nonconformances[QUANTITY_KG]),
+			        ALLSELECTED(nonconformances[FINAL_DECISION])
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e19c2abe-f9ff-4a0e-9974-3cd61cbac9e3
+
+	measure quality_hold_total_t = ```
+			
+			IF (
+			    ISBLANK ( DIVIDE ( SUM ( holds[TOTAL_WEIGHT] ), 1000, 0 ) ),
+			    0,
+			    DIVIDE ( SUM ( holds[TOTAL_WEIGHT] ), 1000, 0 )
+			)
+			
+			```
+		formatString: 0.0
+		lineageTag: 513eba01-507b-44cb-b13b-c7aab9d8a44a
+
+	measure quality_prev_day_hold_t = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE ( [quality_hold_total_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			    ),
+			    0,
+			    CALCULATE ( [quality_hold_total_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			)
+			
+			```
+		lineageTag: ab22e2be-0f1c-473c-bb52-317aaed714dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure quality_perc_change_hold_t = ```
+			
+			IF (
+			    ISBLANK (
+			        ROUND (
+			            DIVIDE (
+			                [quality_hold_total_t] - [quality_prev_day_hold_t],
+			                [quality_prev_day_hold_t]
+			            ),
+			            3
+			        )
+			    ),
+			    0,
+			    ROUND (
+			        DIVIDE (
+			            [quality_hold_total_t] - [quality_prev_day_hold_t],
+			            [quality_prev_day_hold_t]
+			        ),
+			        3
+			    )
+			)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 85ddf4c1-cde4-4162-be9d-84eaa44b7941
+
+	measure env_open_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Environment",
+			            issues[FINAL_STATUS] = "Open"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Environment",
+			        issues[FINAL_STATUS] = "Open"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 87bc8987-a5f4-43c8-95f2-f6c0147b4893
+
+	measure env_resolved_issues_count = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE (
+			            DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			            issues[ISSUE_TYPE_NAME] = "Environment",
+			            issues[FINAL_STATUS] = "Resolved"
+			        )
+			    ),
+			    0,
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Environment",
+			        issues[FINAL_STATUS] = "Resolved"
+			    )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 885554e8-948f-4208-b6dc-bd2f70a06dfa
+
+	measure env_issues_count = ```
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			    issues[ISSUE_TYPE_NAME] = "Environment"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: ea91023f-c6b9-45b7-afae-82579cdab74a
+
+	measure resolved_env_issues_% = ```
+			
+			VAR resolved_issues =
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[FINAL_STATUS] = "Resolved",
+			        issues[ISSUE_TYPE_NAME] = "Environment"
+			    )
+			VAR total_issues =
+			    CALCULATE (
+			        DISTINCTCOUNT ( issues[ISSUE_ID] ),
+			        issues[ISSUE_TYPE_NAME] = "Environment"
+			    )
+			RETURN
+			    COALESCE(DIVIDE ( resolved_issues, total_issues, 0 ), 0)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 0fc1963a-9d44-45ee-b5f6-5c7e0d99afbd
+
+	measure energy_consumption_target = ```
+			405
+			
+			```
+		formatString: 0
+		lineageTag: 943fa7ff-a110-479e-8065-ec174562172c
+
+	measure water_consumption_target = ```
+			1.5
+			
+			```
+		formatString: 0.0
+		lineageTag: cd86304c-a1c2-4d5d-83c7-61bf23da9d1d
+
+	measure gas_consumption_target = 30
+		formatString: 0
+		lineageTag: 8417b046-11af-41e2-8d19-896acc485c1e
+
+	measure energy_label_tier_one = "⚡ " & [energy_consumption_kWh/t]
+		lineageTag: 9e0b28cb-b941-4f88-a755-9127069e1ed4
+
+	measure energy_label_tier_two = "🌐 " & ROUND(SUM(sustainability[ELECTRICITY_kWh]) / 1000, 0) & "k"
+		lineageTag: 572e40af-3f4a-4a25-9cf7-40141cf40a4f
+
+	measure water_label_tier_one = "💦 " & [water_consumption_m3/t]
+		lineageTag: 95e0e1ff-075f-4eac-a805-0fc3a469e8b7
+
+	measure water_label_tier_two = "🌐 " & SUM(sustainability[WATER_m3])
+		lineageTag: 427da601-7cdd-4407-ab45-091582bf38de
+
+	measure gas_label_tier_one = "🔥 " & [gas_consumption_Nm3/t]
+		lineageTag: 105bebae-9ac1-4df4-8c9c-353d4655328e
+
+	measure gas_label_tier_two = "🌐 " & ROUND(SUM(sustainability[NATURAL_GAS_Nm3]) / 1000, 0) & "k"
+		lineageTag: 2cf65a19-952f-4897-a0ab-76ddf962cf92
+
+	measure prod_prev_day_realized_t = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE ( [production_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			    ),
+			    0,
+			    CALCULATE ( [production_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			)
+			
+			```
+		lineageTag: 3297d480-4924-4971-aa49-cdb3d49919e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure prod_perc_change_realized_t = ```
+			
+			IF (
+			    ISBLANK (
+			        ROUND (
+			            DIVIDE (
+			                [production_t] - [prod_prev_day_realized_t],
+			                [prod_prev_day_realized_t]
+			            ),
+			            3
+			        )
+			    ),
+			    0,
+			    ROUND (
+			        DIVIDE (
+			            [production_t] - [prod_prev_day_realized_t],
+			            [prod_prev_day_realized_t]
+			        ),
+			        3
+			    )
+			)
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7576fbab-f772-4fe2-88b0-0c951c08d320
+
+	measure prod_prev_day_per_label = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [prod_perc_change_realized_t] < 0, "⬇ " & [prod_perc_change_realized_t] * 100 & "%",
+			    [prod_perc_change_realized_t] > 0,  "⬆ +" & [prod_perc_change_realized_t] * 100 & "%",
+			    [prod_perc_change_realized_t] * 100 & "%"
+			)
+			
+			```
+		lineageTag: 727ec66a-247c-49f3-93b0-3ca60d57656e
+
+	measure prod_prev_day_plan_t = ```
+			
+			IF (
+			    ISBLANK (
+			        CALCULATE ( [production_plan_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			    ),
+			    0,
+			    CALCULATE ( [production_plan_t], DATEADD ( 'calendar'[Date], -1, DAY ) )
+			)
+			
+			```
+		lineageTag: 5f392f7e-0075-482e-9218-5e45843b57c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure prod_perc_change_plan_t = ```
+			
+			IF (
+			    ISBLANK (
+			        ROUND (
+			            DIVIDE (
+			                [production_plan_t] - [prod_prev_day_plan_t],
+			                [prod_prev_day_plan_t]
+			            ),
+			            3
+			        )
+			    ),
+			    0,
+			    ROUND (
+			        DIVIDE (
+			            [production_plan_t] - [prod_prev_day_plan_t],
+			            [prod_prev_day_plan_t]
+			        ),
+			        3
+			    )
+			)
+			
+			```
+		lineageTag: cda387ba-9bd0-432a-a208-83093a2ffc0a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure plan_prev_day_per_label = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [prod_perc_change_plan_t] < 0, "⬇ " & [prod_perc_change_plan_t] * 100 & "%",
+			    [prod_perc_change_plan_t] > 0,  "⬆ +" & [prod_perc_change_plan_t] * 100 & "%",
+			    [prod_perc_change_plan_t] * 100 & "%"
+			)
+			
+			```
+		lineageTag: 89a5761c-406e-4dca-bbb4-94ba68fb40f1
+
+	measure quality_prev_day_per_hold_label = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [quality_perc_change_hold_t] < 0, "⬇ " & [quality_perc_change_hold_t] * 100 & "%",
+			    [quality_perc_change_hold_t] > 0,  "⬆ +" & [quality_perc_change_hold_t] * 100 & "%",
+			    [quality_perc_change_hold_t] * 100 & "%"
+			)
+			
+			```
+		lineageTag: a63562f9-0d98-4736-94c9-5c96c08cce1c
+
+	measure quality_nc_count = ```
+			
+			IF (
+			    ISBLANK ( COUNTROWS(nonconformances ) ),
+			    0,
+			    COUNTROWS(nonconformances )
+			)
+			
+			```
+		formatString: 0
+		lineageTag: c8a3a7d6-35d7-4fca-9622-75ae5c454dd1
+
+	measure plan_realization_grinder_remainder_% =
+			
+			1 - [plan_realization_grinder_%]
+		lineageTag: 84f19061-3280-4293-a04e-153c27ba2e67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure grinder_plan_t =
+			
+			SUM(grinder[PRODUCTION_PLAN_T])
+		formatString: 0.0
+		lineageTag: 8dea423c-51f4-4c93-9a0c-1dc1c504995b
+
+	measure grinder_efficiency_reminder_t/h = ```
+			
+			IF (
+			    ( 5 - AVERAGE ( grinder[GRINDER_EFFICIENCY_TPH] ) ) < 0,
+			    0,
+			    AVERAGE ( grinder[GRINDER_EFFICIENCY_TPH] )
+			)
+			
+			```
+		lineageTag: f6036fa4-bafc-408a-b1a5-599fcd236347
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure grinder_utilization_reminder_% =
+			
+			1 - [grinder_utilization_%]
+		lineageTag: a81938ed-1265-4de6-a522-42665c07cf48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure grinder_waste_t =
+			
+			CALCULATE(SUM(waste[WASTE_TONNES]), waste[LINE] IN {"GRN1", "GRN2"})
+		formatString: 0.0
+		lineageTag: c3d8622c-ee89-403c-af9d-edf690535be9
+
+	measure grinder_rft_% =
+			
+			ROUND(1 - DIVIDE([grinder_waste_t] + [grinder_nc_t], [grinder_prod_t], 0), 2)
+		formatString: 0%;-0%;0%
+		lineageTag: c6bc8f8b-a062-4e8a-a621-29c74cca332d
+
+	measure grinder_rft_reminder_% =
+			
+			1 - [grinder_rft_%]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5dd36ebd-b8ce-4099-a28a-467b2df61ee2
+
+	measure grinder_nc_t =
+			
+			CALCULATE(SUM(nonconformances[QUANTITY_KG]) / 1000, nonconformances[LINE] IN {"GRN1", "GRN2"})
+		formatString: 0.0
+		lineageTag: c5d38f15-bfbc-4b59-862c-80b137c67c9c
+
+	measure plan_realization_packaging_A_remainder_% =
+			
+			1 - [plan_realization_packaging_A_%]
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 490b5e4d-9cc6-4a83-af7a-33f8f12cfc2e
+
+	measure plan_realization_packaging_B_remainder_% =
+			
+			1 - [plan_realization_packaging_B_%]
+		lineageTag: f4838eee-423b-4eac-bdf8-0318318e02e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure plan_realization_packaging_C_remainder_% =
+			
+			1 - [plan_realization_packaging_C_%]
+		lineageTag: 09457175-83f7-41c6-86aa-21bfbe6ddc73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure plan_realization_packaging_D_remainder_% =
+			
+			1 - [plan_realization_packaging_D_%]
+		lineageTag: 93965684-5fba-4bb0-a10b-d52919a418e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure packaging_efficiency_target_t/h = 10
+		formatString: 0
+		lineageTag: b8f62f1f-e1bd-487f-bd21-10ea58beb953
+
+	measure packaging_brkd_% =
+			
+			AVERAGE(packaging[BREAKDOWN_%])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 21d21b20-27d0-400f-85a1-36f39faab3c8
+
+	measure packaging_brkd_target_% = 0.07
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a94aaa3e-5a6e-4c06-8903-457a951086de
+
+	measure extruder_average_eff_overall_t/h =
+			
+			CALCULATE(AVERAGE(extruder[EXTRUDER_EFFICIENCY_TPH]), ALL(extruder[LINE]))
+		lineageTag: d00a056a-422d-47ba-afda-d58edd7b9842
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure extruder_brkd_% =
+			
+			AVERAGE(extruder[BREAKDOWN_%])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e238ce81-3882-4888-9f90-4863c805b18a
+
+	measure extruder_brkd_target_% = 0.05
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f3d2a68a-a6b9-461e-861a-5745dbdf4883
+
+	measure image_slicer =
+			
+			SWITCH(
+			    MAX( area[AREA] ),
+			    "Grinding", "https://www.dropbox.com/scl/fi/opsxhxtf4b2mxo4l4nn36/grinding.png?rlkey=g2dc6ti9bx1dpnth4ylunjcg9&st=xexkkeov&raw=1",
+			    "Process", "https://www.dropbox.com/scl/fi/niop8v0ihycuqq3nhxxkx/process.png?rlkey=44wuzc2g77taykvp7p23r6vhq&st=r59yl0z9&raw=1",
+			    "Packing", "https://www.dropbox.com/scl/fi/ab2kzr22wm4uq1n264vb5/packing.png?rlkey=axipk0ddsbc9t10rrtfhapl1o&st=fpfwgfx2&raw=1"
+			)
+		lineageTag: 2c45a4d0-e368-49a1-86fb-2c1408a37770
+		dataCategory: ImageUrl
+
+	measure extruder_prod_t =
+			
+			SUM(extruder[PRODUCTION_REALIZED_T])
+		formatString: 0.0
+		lineageTag: 678e5629-5a62-421d-86d7-34c8fc813b31
+
+	measure packaging_prod_t =
+			
+			SUM(packaging[PRODUCTION_REALIZED_T])
+		lineageTag: a8918670-302b-4f20-a86b-5801b5b9da59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure prod_total_t = [grinder_prod_t] + [extruder_prod_t] + [packaging_prod_t]
+		lineageTag: e6dab0f7-e7ad-4f31-82da-189facb529ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure extruder_brkd_L1_% =
+			
+			CALCULATE(AVERAGE(extruder[BREAKDOWN_%]), extruder[LINE] = "EXT1")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9d181342-15f2-4e54-b5e0-189b516d1d7d
+
+	measure extruder_brkd_L2_% =
+			
+			CALCULATE(AVERAGE(extruder[BREAKDOWN_%]), extruder[LINE] = "EXT2")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: afcbfdfb-1ecf-4215-babc-254c0485babf
+
+	measure extruder_brkd_L3_% =
+			
+			CALCULATE(AVERAGE(extruder[BREAKDOWN_%]), extruder[LINE] = "EXT3")
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f4de780a-06f6-41cc-b62b-d9ee6395a9d5
+
+	column Column
+		formatString: 0
+		lineageTag: 3bcacb89-7c61-4951-afb7-3d8ecdf9a404
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 17e96b40296d4356b85c10de4d834eaf
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

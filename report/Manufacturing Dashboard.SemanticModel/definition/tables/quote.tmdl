@@ -1,0 +1,31 @@
+table quote
+	lineageTag: 7c57b87d-a5f3-4eec-956e-4d9259dd2071
+
+	column QuoteID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d1dfbf3-432e-41be-8d6c-eaee185063f7
+		summarizeBy: count
+		sourceColumn: QuoteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quote
+		dataType: string
+		lineageTag: bdf7e4f8-2836-4af4-a43b-f657eb9e4a3a
+		summarizeBy: none
+		sourceColumn: Quote
+
+		annotation SummarizationSetBy = Automatic
+
+	partition quote = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("LY4xDsIwDEWv8pW5QgJGToEYGKoOJnFbS06KEhfU2+OKjtZ7et99H86hC49MqpD8rsuHMxdrYIozEm2IlckYL5lQua3qzKUKk8ynMHR9uHjhvpKKbZCGwjumAopRksduENsB6Ze2Bpv5KGEZIcVYVSb3wOO4VPtHrx59zmSY2BczU1srp/91PJrcHH4=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [QuoteID = _t, Quote = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"QuoteID", Int64.Type}, {"Quote", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

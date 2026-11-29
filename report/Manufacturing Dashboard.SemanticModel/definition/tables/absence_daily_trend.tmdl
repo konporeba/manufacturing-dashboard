@@ -1,0 +1,68 @@
+table absence_daily_trend
+	lineageTag: 187e9cf8-87d0-4f9b-90f9-aaa120d4bd1b
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ee959679-4dc8-4aa0-815d-06777d466e0f
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HOLIDAY_%
+		dataType: double
+		lineageTag: dc21cb13-3c20-404d-9cf2-72d230a9bd49
+		summarizeBy: sum
+		sourceColumn: HOLIDAY_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SICK_LEAVE_%
+		dataType: double
+		lineageTag: 697f4f34-e6a2-4d66-a463-17018211ac10
+		summarizeBy: sum
+		sourceColumn: SICK_LEAVE_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OTHER_%
+		dataType: double
+		lineageTag: 692a3442-ea86-477b-910b-5bbfa5b078b7
+		summarizeBy: sum
+		sourceColumn: OTHER_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TOTAL_%
+		dataType: double
+		lineageTag: 0bfed9b4-b230-45f3-8528-729fbc0c5008
+		summarizeBy: sum
+		sourceColumn: TOTAL_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition absence_daily_trend = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\absence_daily_trend.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"HOLIDAY_%", type number}, {"SICK_LEAVE_%", type number}, {"OTHER_%", type number}, {"TOTAL_%", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

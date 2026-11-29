@@ -1,0 +1,83 @@
+table grinder
+	lineageTag: 884b5d65-dcba-4731-903c-b09a10630741
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9e957e2-510d-4e98-a949-0e9794af2bef
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GRINDER_EFFICIENCY_TPH
+		dataType: double
+		lineageTag: 1b89fb28-22a7-48ff-9583-067ddaece2b5
+		summarizeBy: sum
+		sourceColumn: GRINDER_EFFICIENCY_TPH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_REALIZED_T
+		dataType: double
+		lineageTag: 95ad0c5f-8cd5-4343-b564-3b4115639704
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_REALIZED_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_PLAN_T
+		dataType: double
+		lineageTag: 30a07071-fad1-4d7e-aca1-7ca8aba9551e
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_PLAN_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BREAKDOWN_%
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e491d5c1-7b76-497c-832b-4e52f5bdf55a
+		summarizeBy: sum
+		sourceColumn: BREAKDOWN_%
+
+		annotation SummarizationSetBy = Automatic
+
+	column MACHINE_UTILIZATION_%
+		dataType: double
+		lineageTag: 914de33c-341c-4c88-8b6e-d343f7705e93
+		summarizeBy: sum
+		sourceColumn: MACHINE_UTILIZATION_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AREA = "Grinding"
+		lineageTag: 973567a7-6789-4ba8-bae0-1d109f6598a8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition grinder = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\grinder.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"GRINDER_EFFICIENCY_TPH", type number}, {"PRODUCTION_REALIZED_T", type number}, {"PRODUCTION_PLAN_T", type number}, {"BREAKDOWN_%", type number}, {"MACHINE_UTILIZATION_%", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

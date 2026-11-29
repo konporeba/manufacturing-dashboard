@@ -1,0 +1,74 @@
+table absence_dept_summary
+	lineageTag: cd74c0a0-85a7-4517-9ddf-34927803fd84
+
+	column DEPARTMENT
+		dataType: string
+		lineageTag: 67cbe1af-9a01-4830-95c4-d47b7e07731a
+		summarizeBy: none
+		sourceColumn: DEPARTMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column HOLIDAY_%
+		dataType: double
+		lineageTag: 4d0d4c73-f526-4188-bf7e-908f1d85f9cd
+		summarizeBy: sum
+		sourceColumn: HOLIDAY_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SICK_LEAVE_%
+		dataType: double
+		lineageTag: bd30f438-7446-4f31-b929-548a355f4a54
+		summarizeBy: sum
+		sourceColumn: SICK_LEAVE_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OTHER_%
+		dataType: double
+		lineageTag: 4c3e4170-c72b-4316-a3d8-722ed29d8e62
+		summarizeBy: sum
+		sourceColumn: OTHER_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ABSENCE_TOTAL_%
+		dataType: double
+		lineageTag: 0db7a514-2d90-44f7-baf4-3466014c1fab
+		summarizeBy: sum
+		sourceColumn: ABSENCE_TOTAL_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TARGET_%
+		dataType: int64
+		formatString: 0
+		lineageTag: 38bbb60c-71b4-43e6-91c9-171f74eb873c
+		summarizeBy: sum
+		sourceColumn: TARGET_%
+
+		annotation SummarizationSetBy = Automatic
+
+	partition absence_dept_summary = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\absence_dept_summary.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DEPARTMENT", type text}, {"HOLIDAY_%", type number}, {"SICK_LEAVE_%", type number}, {"OTHER_%", type number}, {"ABSENCE_TOTAL_%", type number}, {"TARGET_%", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

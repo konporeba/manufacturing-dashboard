@@ -1,0 +1,272 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9f2517e21ac29045c67f",
+  "displayName": "Safety",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9982e4f17a364986b0bd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "calendar"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "c",
+              "Entity": "calendar",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "c"
+                          }
+                        },
+                        "Property": "Date"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-04T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-05T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-06T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-07T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-08T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-09T00:00:00'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "datetime'2025-08-10T00:00:00'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'prod_safety.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "prod_safety43556900748823135.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "2445c01776fa74e3a2a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "c3aa6f043a3fcc65a8ad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "34b3c24f43b308316855",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "28bd54e6aacba55c49df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "03c0e9e84a2500287a31",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "f59e42f6e451c9a5e3ff",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "5f24110989a4df7e9baa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "31e45f204164611c79e5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "6b76c2bd44f6f940611e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "30cfbbbb09fd05dd67b3",
+      "target": "a06ccfb8c6acb84e49b8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "30cfbbbb09fd05dd67b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "ac9f1ff306e4992079ae",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "eedd9df9a5ea30a43871",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "782ad8f2f0a8a5cc8509",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "2445c01776fa74e3a2a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "03c0e9e84a2500287a31",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "28bd54e6aacba55c49df",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "34b3c24f43b308316855",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "c3aa6f043a3fcc65a8ad",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "f59e42f6e451c9a5e3ff",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "5f24110989a4df7e9baa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "31e45f204164611c79e5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "6b76c2bd44f6f940611e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b52578f6f0e6928f401d",
+      "target": "a06ccfb8c6acb84e49b8",
+      "type": "NoFilter"
+    }
+  ]
+}

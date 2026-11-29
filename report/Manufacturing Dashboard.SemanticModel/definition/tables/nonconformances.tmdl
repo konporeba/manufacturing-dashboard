@@ -1,0 +1,102 @@
+table nonconformances
+	lineageTag: 5f9c54c1-d9bf-4f83-8c1d-8756f266ceb9
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 69a00ba9-3c53-4d79-b6ca-d1ef1ba3a1c0
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AREA
+		dataType: string
+		lineageTag: 615abc41-cbb8-45a6-a766-ba8532e9630a
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE
+		dataType: string
+		lineageTag: b4ba08d8-d95c-4f0b-a89a-915aa95812c4
+		summarizeBy: none
+		sourceColumn: LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_NAME
+		dataType: string
+		lineageTag: 3ead7fe5-64d6-4912-b867-cf17ce0290a4
+		summarizeBy: none
+		sourceColumn: PRODUCT_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORMULA_NUMBER
+		dataType: int64
+		formatString: 0
+		lineageTag: b6034063-e7ef-4668-a1c1-d2ec55bc4c4d
+		summarizeBy: sum
+		sourceColumn: FORMULA_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTITY_KG
+		dataType: int64
+		formatString: 0
+		lineageTag: 85d496b3-91df-414f-a62a-5bd6ecbceba0
+		summarizeBy: sum
+		sourceColumn: QUANTITY_KG
+
+		annotation SummarizationSetBy = Automatic
+
+	column NC_TYPE
+		dataType: string
+		lineageTag: a9cf9770-a587-4d38-8dc3-8bf39170f1da
+		summarizeBy: none
+		sourceColumn: NC_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPERATOR_COMMENT
+		dataType: string
+		lineageTag: 5ddb712c-41e7-40a7-b807-4da884d3a711
+		summarizeBy: none
+		sourceColumn: OPERATOR_COMMENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINAL_STATUS
+		dataType: string
+		lineageTag: 2c40b780-cc06-4281-af1e-d6ce87419231
+		summarizeBy: none
+		sourceColumn: FINAL_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINAL_DECISION
+		dataType: string
+		lineageTag: 66c3f1bb-5f37-489d-87c7-87dc66d1754c
+		summarizeBy: none
+		sourceColumn: FINAL_DECISION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition nonconformances = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\nonconformances.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"AREA", type text}, {"LINE", type text}, {"PRODUCT_NAME", type text}, {"FORMULA_NUMBER", Int64.Type}, {"QUANTITY_KG", Int64.Type}, {"NC_TYPE", type text}, {"OPERATOR_COMMENT", type text}, {"FINAL_STATUS", type text}, {"FINAL_DECISION", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

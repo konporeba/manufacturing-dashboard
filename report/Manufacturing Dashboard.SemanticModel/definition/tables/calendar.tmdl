@@ -1,0 +1,140 @@
+table calendar
+	lineageTag: b7be7243-32fc-429c-90e1-0b3ca0be047f
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 0910d387-30e9-42ba-8235-6dbd10c19443
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column YEAR
+		formatString: 0
+		lineageTag: 8adbc709-4d5d-4eab-9ee3-8ead702e8043
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUARTER
+		lineageTag: 4c49cdb9-64db-4685-bb22-81691419b824
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAY
+		formatString: 0
+		lineageTag: 4d8b0436-3efc-4d8b-a10b-9fa41462c339
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NUMBER
+		formatString: 0
+		lineageTag: 4e779e7b-22ab-4ef7-94fb-341b6ce75ceb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MONTH_NUMBER]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_NAME
+		lineageTag: fa884478-c3c5-4875-a503-e9a59feba521
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MONTH_NAME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTH_SHORT
+		lineageTag: 32e42751-6a2e-4349-89bf-a77c0db96eb1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MONTH_SHORT]
+
+		annotation SummarizationSetBy = Automatic
+
+	column YEAR_MONTH
+		lineageTag: 538fc77e-c651-4da7-9320-bc8ddab816ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YEAR_MONTH]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEKDAY_NUMBER
+		formatString: 0
+		lineageTag: c977ace0-47d7-4b74-abae-709a268edf3d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [WEEKDAY_NUMBER]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEKDAY_NAME
+		lineageTag: e08d943a-52b9-4779-9228-1c850c7eccd4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WEEKDAY_NAME]
+
+		annotation SummarizationSetBy = Automatic
+
+	column WEEKDAY_SHORT
+		lineageTag: 9d8c1db8-7ecb-4adf-b78e-8374d0f2b7c2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WEEKDAY_SHORT]
+		sortByColumn: WEEKDAY_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_WEEKEND
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f86fbbb7-436d-4e9b-a124-552132413927
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IS_WEEKEND]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIVERSAL
+		lineageTag: e957c126-40a6-48c2-9bd5-629496be7820
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [UNIVERSAL]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendar = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR (DATE(2025,1,1), DATE(2025,12,31)),
+				    "YEAR", YEAR([Date]),
+				    "MONTH_NUMBER", MONTH([Date]),
+				    "MONTH_NAME", FORMAT([Date], "MMMM"),
+				    "MONTH_SHORT", FORMAT([Date], "MMM"),
+				    "QUARTER", "Q" & FORMAT([Date], "Q"),
+				    "YEAR_MONTH", FORMAT([Date], "YYYY-MM"),
+				    "DAY", DAY([Date]),
+				    "WEEKDAY_NUMBER", WEEKDAY([Date],2),
+				    "WEEKDAY_NAME", FORMAT([Date], "dddd"),
+				    "WEEKDAY_SHORT", FORMAT([Date], "ddd"),
+				    "IS_WEEKEND", IF(WEEKDAY([Date],2) >=6, TRUE, FALSE),
+				    "UNIVERSAL", "U"
+				)
+
+	annotation PBI_Id = bf80c6924e1f4180926b4a721423fc73
+

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom2066873575524002.json",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "payPalKPIDonutChart55A431AB15A540ED924ACD72ED8D259F",
+    "PBI_CV_16948668_E17D_454B_8664_2F2C470EA8C1"
+  ],
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Advantage4705616266468241.gif",
+          "path": "Advantage4705616266468241.gif",
+          "type": "Image"
+        },
+        {
+          "name": "clock-up-arrow2992291814357718.png",
+          "path": "clock-up-arrow2992291814357718.png",
+          "type": "Image"
+        },
+        {
+          "name": "Custom2066873575524002.json",
+          "path": "Custom2066873575524002.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Dashboard_Animation_(1)09405146552158206.gif",
+          "path": "Dashboard_Animation_(1)09405146552158206.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Energizing8165984750650908.gif",
+          "path": "Energizing8165984750650908.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Error_icon5360553073371866.gif",
+          "path": "Error_icon5360553073371866.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Flame_animation8600862766071693.gif",
+          "path": "Flame_animation8600862766071693.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Minecraft0009797525616332958.gif",
+          "path": "Minecraft0009797525616332958.gif",
+          "type": "Image"
+        },
+        {
+          "name": "next619593505504495.png",
+          "path": "next619593505504495.png",
+          "type": "Image"
+        },
+        {
+          "name": "prod_environment4619241140632855.svg",
+          "path": "prod_environment4619241140632855.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_grinder3087006410293469.svg",
+          "path": "prod_grinder3087006410293469.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_home5925484882071017.svg",
+          "path": "prod_home5925484882071017.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_packaging9383738687203506.svg",
+          "path": "prod_packaging9383738687203506.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_plan3063963725570211.svg",
+          "path": "prod_plan3063963725570211.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_process25242565636150205.svg",
+          "path": "prod_process25242565636150205.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_quality31685760933319596.svg",
+          "path": "prod_quality31685760933319596.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_review30128639128176093.svg",
+          "path": "prod_review30128639128176093.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_safety43556900748823135.svg",
+          "path": "prod_safety43556900748823135.svg",
+          "type": "Image"
+        },
+        {
+          "name": "prod_waste2772279802490374.svg",
+          "path": "prod_waste2772279802490374.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Schedule9215084734065385.gif",
+          "path": "Schedule9215084734065385.gif",
+          "type": "Image"
+        },
+        {
+          "name": "setting40834976646167387.gif",
+          "path": "setting40834976646167387.gif",
+          "type": "Image"
+        },
+        {
+          "name": "settings_(1)23382041161727374.png",
+          "path": "settings_(1)23382041161727374.png",
+          "type": "Image"
+        },
+        {
+          "name": "Sustainability00012854564495001775.gif",
+          "path": "Sustainability00012854564495001775.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Thumbs_up9313972080081082.gif",
+          "path": "Thumbs_up9313972080081082.gif",
+          "type": "Image"
+        },
+        {
+          "name": "Water_Morph6578257725805506.gif",
+          "path": "Water_Morph6578257725805506.gif",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

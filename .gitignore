@@ -1,0 +1,14 @@
+# macOS / Windows system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Power BI: binary exports (this repo uses the PBIP format instead)
+*.pbix
+
+# Power BI Project: local, per-user files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Excel lock files created while a workbook is open
+~$*.xlsx

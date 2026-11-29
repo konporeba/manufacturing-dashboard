@@ -1,0 +1,102 @@
+table packaging
+	lineageTag: 36c18b0e-d477-41be-ab59-3978c1022f96
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b00fe461-afdb-4cb0-8f5b-3da9f0982c00
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column LINE
+		dataType: string
+		lineageTag: fdc0d7a0-dd97-431b-8ead-98ca679e5b5f
+		summarizeBy: none
+		sourceColumn: LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PACKAGING_EFFICIENCY_TPH
+		dataType: double
+		lineageTag: ec3d70f9-2d93-426b-9aa2-9e7e293f4b32
+		summarizeBy: sum
+		sourceColumn: PACKAGING_EFFICIENCY_TPH
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_REALIZED_T
+		dataType: double
+		lineageTag: d62bd7c5-10cf-45f9-aa16-598df2d8aa26
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_REALIZED_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRODUCTION_PLAN_T
+		dataType: double
+		lineageTag: 8e7e44ba-d8b1-4700-b69f-892761567aae
+		summarizeBy: sum
+		sourceColumn: PRODUCTION_PLAN_T
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BREAKDOWN_%
+		dataType: double
+		lineageTag: a8b5a760-a39c-4471-b172-32710aa160ce
+		summarizeBy: sum
+		sourceColumn: BREAKDOWN_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MACHINE_UTILIZATION_%
+		dataType: double
+		lineageTag: d1969189-fdff-4b84-98ec-71dd9ac14b1d
+		summarizeBy: sum
+		sourceColumn: MACHINE_UTILIZATION_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PLANNED_DOWNTIME_%
+		dataType: double
+		lineageTag: 3f157351-3531-4e72-8c6a-cc9e68aa17b4
+		summarizeBy: sum
+		sourceColumn: PLANNED_DOWNTIME_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AREA = "Packing"
+		lineageTag: 39519f7c-4ed3-4d5d-8c40-aef20a7842d9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition packaging = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\packaging.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"LINE", type text}, {"PACKAGING_EFFICIENCY_TPH", type number}, {"PRODUCTION_REALIZED_T", type number}, {"PRODUCTION_PLAN_T", type number}, {"BREAKDOWN_%", type number}, {"MACHINE_UTILIZATION_%", type number}, {"PLANNED_DOWNTIME_%", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

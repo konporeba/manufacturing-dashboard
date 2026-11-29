@@ -1,0 +1,55 @@
+table sustainability
+	lineageTag: b2310104-c18a-4b2f-a8ad-2b7e41f72a25
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af9b3b73-7830-4f86-a7a3-d22ce450cabf
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ELECTRICITY_kWh
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ff19017-7191-4140-8b2d-da742a4ce0c8
+		summarizeBy: sum
+		sourceColumn: ELECTRICITY_kWh
+
+		annotation SummarizationSetBy = Automatic
+
+	column NATURAL_GAS_Nm3
+		dataType: int64
+		formatString: 0
+		lineageTag: 78f2318d-81ff-4626-b7f1-599ec73ee737
+		summarizeBy: sum
+		sourceColumn: NATURAL_GAS_Nm3
+
+		annotation SummarizationSetBy = Automatic
+
+	column WATER_m3
+		dataType: int64
+		formatString: 0
+		lineageTag: 576a1586-e74a-4854-b488-b1dd11e0974a
+		summarizeBy: sum
+		sourceColumn: WATER_m3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sustainability = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\sustainability.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"ELECTRICITY_kWh", Int64.Type}, {"NATURAL_GAS_Nm3", Int64.Type}, {"WATER_m3", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

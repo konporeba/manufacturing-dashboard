@@ -1,0 +1,5 @@
+expression DataFolder = "C:\manufacturing-dashboard\database" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 46b38cfb-d8a6-4cca-90bd-6ddf6d782e44
+
+	annotation PBI_ResultType = Text
+

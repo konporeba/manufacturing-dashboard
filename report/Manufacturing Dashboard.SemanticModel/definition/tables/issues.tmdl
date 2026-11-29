@@ -1,0 +1,100 @@
+table issues
+	lineageTag: 26cbea85-3d1f-4014-a7f8-a96d9883bbd6
+
+	column Id
+		dataType: int64
+		formatString: 0
+		lineageTag: d414ca0a-aa9c-43a5-b111-7630a9f86f85
+		summarizeBy: count
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISSUE_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c79347bb-f588-4d9c-9fce-f7a39c2e79c3
+		summarizeBy: count
+		sourceColumn: ISSUE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISSUE_CONTENT
+		dataType: string
+		lineageTag: 08b608eb-15c5-40b0-8ed5-8985cea4d38e
+		summarizeBy: none
+		sourceColumn: ISSUE_CONTENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISSUE_TYPE_NAME
+		dataType: string
+		lineageTag: 58fed882-280e-4906-b658-0533a9987d51
+		summarizeBy: none
+		sourceColumn: ISSUE_TYPE_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CREATED_DATE
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9cc28a12-8b23-4755-b3b7-e5e98c535838
+		summarizeBy: none
+		sourceColumn: CREATED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column RESOLVED_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1100bad1-ac20-41a5-8314-0da502e0a9f6
+		summarizeBy: none
+		sourceColumn: RESOLVED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISSUE_STATUS
+		dataType: string
+		lineageTag: 8ea3804c-2d0c-4f8c-a0df-d3160be2cf95
+		summarizeBy: none
+		sourceColumn: ISSUE_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISSUE_PRIORITY_DESC
+		dataType: string
+		lineageTag: af4215a0-db0e-4099-80c8-fb86f671274e
+		summarizeBy: none
+		sourceColumn: ISSUE_PRIORITY_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINAL_STATUS
+		dataType: string
+		lineageTag: af18398e-7da4-41b1-8e7f-b4a7bd8dabe5
+		summarizeBy: none
+		sourceColumn: FINAL_STATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition issues = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\issues.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"Id", Int64.Type}, {"ISSUE_ID", Int64.Type}, {"ISSUE_CONTENT", type text}, {"ISSUE_TYPE_NAME", type text}, {"RESOLVED_DATE", type datetime}, {"ISSUE_STATUS", type text}, {"ISSUE_PRIORITY_DESC", type text}, {"CREATED_DATE", type datetime}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"CREATED_DATE", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "FINAL_STATUS", each if [ISSUE_STATUS] = "resolved" then "resolved" else "open"),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Added Custom",{{"ISSUE_PRIORITY_DESC", Text.Proper, type text}, {"ISSUE_STATUS", Text.Proper, type text}, {"FINAL_STATUS", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

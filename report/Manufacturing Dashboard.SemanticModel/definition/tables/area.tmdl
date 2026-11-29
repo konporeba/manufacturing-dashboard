@@ -1,0 +1,36 @@
+table area
+	lineageTag: faffec77-532f-4b04-8f0b-f3eccb3401d7
+
+	column AREA
+		dataType: string
+		lineageTag: 77c01a14-a2ac-4d72-9cd5-d5487d14a72e
+		summarizeBy: none
+		sourceColumn: AREA
+		sortByColumn: ORDER
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDER
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bb596a2-4d01-4622-831e-272c16640895
+		summarizeBy: sum
+		sourceColumn: ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition area = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8sxLyi/NS1HSUTJUitWJVnIvysxLycxLBwoYgQUCivKTU4uLgXxjCD8xORsibwLmhycWpWbklxanAkVMlWJjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [AREA = _t, ORDER = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"AREA", type text}, {"ORDER", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,111 @@
+table waste
+	lineageTag: 87316b07-7a6c-4462-a45a-a93d916cd5cc
+
+	column DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9c217d0-3a40-4bd5-b582-b900f18323ab
+		summarizeBy: none
+		sourceColumn: DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AREA
+		dataType: string
+		lineageTag: 9eefe20e-1340-4539-931b-c8b9f65875b2
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE
+		dataType: string
+		lineageTag: a0827ff0-dddc-473b-a927-415ecd1c61d6
+		summarizeBy: none
+		sourceColumn: LINE
+
+		annotation SummarizationSetBy = Automatic
+
+	column WASTE_REASON
+		dataType: string
+		lineageTag: a050b657-6d7d-4fd7-a9d9-22f62b13f003
+		summarizeBy: none
+		sourceColumn: WASTE_REASON
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"waste","TableItemName":"WASTE_REASON GROUPED","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column WASTE_TONNES
+		dataType: double
+		formatString: 0.0
+		lineageTag: dafb27f1-502f-4f81-ba58-8a91c8cb1f22
+		summarizeBy: sum
+		sourceColumn: WASTE_TONNES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WASTE_REASON GROUPED' =
+			SWITCH(
+				TRUE,
+				ISBLANK('waste'[WASTE_REASON]),
+				"(Blank)",
+				'waste'[WASTE_REASON] IN {"Bag Burst/Carton Damage",
+					"Oversize/Undersize Screen Rejects",
+					"Spillage During Transfer",
+					"Start-up Scrap"},
+				"Operational",
+				'waste'[WASTE_REASON] IN {"Changeover Purge",
+					"Format Change Purge",
+					"Metal Contamination",
+					"Screw/Die Change Purge"},
+				"Process",
+				'waste'[WASTE_REASON] IN {"Color/Texture Off-spec",
+					"Label/Print Defect",
+					"Moisture Off-spec",
+					"Overdrying/Burnt",
+					"Seal/Leak Rejections",
+					"Under/Overweight Rejects"},
+				"Quality",
+				"Other"
+			)
+		lineageTag: 82cf66d8-abee-45e5-b243-6b21676753ec
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "waste"
+				          }
+				        },
+				        "Property": "WASTE_REASON"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"w","Entity":"waste"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"w"}},"Property":"WASTE_REASON"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"Operational","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"w"}},"Property":"WASTE_REASON"}}],"Values":[[{"Literal":{"Value":"'Bag Burst/Carton Damage'"}}],[{"Literal":{"Value":"'Oversize/Undersize Screen Rejects'"}}],[{"Literal":{"Value":"'Spillage During Transfer'"}}],[{"Literal":{"Value":"'Start-up Scrap'"}}]]}}},{"DisplayName":"Process","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"w"}},"Property":"WASTE_REASON"}}],"Values":[[{"Literal":{"Value":"'Changeover Purge'"}}],[{"Literal":{"Value":"'Format Change Purge'"}}],[{"Literal":{"Value":"'Metal Contamination'"}}],[{"Literal":{"Value":"'Screw/Die Change Purge'"}}]]}}},{"DisplayName":"Quality","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"w"}},"Property":"WASTE_REASON"}}],"Values":[[{"Literal":{"Value":"'Color/Texture Off-spec'"}}],[{"Literal":{"Value":"'Label/Print Defect'"}}],[{"Literal":{"Value":"'Moisture Off-spec'"}}],[{"Literal":{"Value":"'Overdrying/Burnt'"}}],[{"Literal":{"Value":"'Seal/Leak Rejections'"}}],[{"Literal":{"Value":"'Under/Overweight Rejects'"}}]]}}},{"DisplayName":"Other"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition waste = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "\waste.xlsx"), null, true),
+				    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Table1_Table,{{"DATE", type date}, {"AREA", type text}, {"LINE", type text}, {"WASTE_REASON", type text}, {"WASTE_TONNES", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
