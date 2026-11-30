@@ -4,7 +4,7 @@ A Power BI report for a fictional food-processing plant. It covers safety, quali
 
 The report is saved as a [Power BI Project (PBIP)](https://learn.microsoft.com/power-bi/developer/projects/projects-overview), so the report layout and data model are plain text files. You can read them, compare them and review changes in Git.
 
-![Home page design](design/prod_home.svg)
+![Review page: the week's safety, quality, environment, plan and production figures on one page](screenshots/review.png)
 
 ## Report pages
 
@@ -21,11 +21,32 @@ The report is saved as a [Power BI Project (PBIP)](https://learn.microsoft.com/p
 | Packaging | Packaging lines PKG-A to PKG-D: output against plan, efficiency and breakdowns against targets |
 | Waste | Waste by area, line and reason against target, plus non-conformances |
 
+## Screenshots
+
+Captured from Power BI Desktop with the sample data.
+
+**Safety**: safety issues by day, the issue log and the risk level of each plant area
+
+![Safety page](screenshots/safety.png)
+
+**Quality**: quality issues, non-conformances by line and day, and the right-first-time trend
+
+![Quality page](screenshots/quality.png)
+
+**Process**: plan realisation, efficiency and breakdowns for each extruder line
+
+![Process page](screenshots/process.png)
+
+**Waste**: non-conformances by line and type, the waste index against target, and waste by line and cause
+
+![Waste page](screenshots/waste.png)
+
 ## Repository layout
 
 ```
 database/   Sample data as Excel workbooks (one per table)
 design/     Page background designs (SVG) used in the report
+screenshots/ Screenshots of the report used in this README
 report/     The Power BI Project
   Manufacturing Dashboard.pbip            ← open this in Power BI Desktop
   Manufacturing Dashboard.Report/         report pages, visuals and images
